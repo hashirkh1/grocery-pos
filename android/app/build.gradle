@@ -1,0 +1,108 @@
+plugins {
+    id 'com.android.application'
+    id 'com.chaquo.python'
+}
+
+android {
+    namespace 'com.grocerypos.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.grocerypos.app"
+        minSdk 24               // Android 7.0 and newer
+        targetSdk 34
+        versionCode 2
+        versionName "1.1.1"
+
+        ndk {
+            // The Python runtime is built per processor type. These three
+            // cover every Android phone and tablet in use, and the emulator.
+            abiFilters "arm64-v8a", "armeabi-v7a", "x86_64"
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    signingConfigs {
+        release {
+            storeFile file(project.hasProperty('POS_STORE_FILE')
+                    ? POS_STORE_FILE : 'grocerypos.keystore')
+            storePassword project.hasProperty('POS_STORE_PASSWORD')
+                    ? POS_STORE_PASSWORD : ''
+            keyAlias project.hasProperty('POS_KEY_ALIAS') ? POS_KEY_ALIAS : 'grocerypos'
+            keyPassword project.hasProperty('POS_KEY_PASSWORD')
+                    ? POS_KEY_PASSWORD : ''
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+            shrinkResources false
+        }
+    }
+
+    packagingOptions {
+        jniLibs { useLegacyPackaging false }
+    }
+}
+
+chaquopy {
+    defaultConfig {
+        // The same Python the software runs on a PC, carried inside the app.
+        version "3.11"
+        // No packages are installed: the software uses the standard library
+        // only, exactly as it does on a PC.
+    }
+    sourceSets {
+        getByName("main") {
+            srcDir "src/main/python"
+        }
+    }
+}
+
+dependencies {
+    // Nothing. The screen is a plain Android activity holding a web view;
+    // the only other thing in the app is the Python that it starts.
+}
+
+// ---------------------------------------------------------------------------
+// Keep one copy of the software. The PC project is the original; these two
+// tasks carry it into the app before every build, so the phone can never
+// drift away from what runs on the counter.
+// ---------------------------------------------------------------------------
+def posRoot = rootProject.file("..")
+
+tasks.register('syncBackend', Copy) {
+    from(new File(posRoot, "backend")) { exclude "**/__pycache__/**" }
+    into layout.projectDirectory.dir("src/main/python/backend")
+}
+
+tasks.register('syncFrontend', Copy) {
+    from(new File(posRoot, "frontend"))
+    into layout.projectDirectory.dir("src/main/assets/frontend")
+}
+
+tasks.register('syncSoftware') {
+    dependsOn 'syncBackend', 'syncFrontend'
+}
+
+// Gradle has to be told that the copy happens first. Anything that reads the
+// Python sources or the assets must wait for it, or it could be packing the
+// previous build's copy while this one is still being written.
+tasks.configureEach { task ->
+    if (task.name.startsWith('sync')) {
+        return
+    }
+    if (task.name == 'preBuild'
+            || task.name.contains('PythonSources')
+            || task.name.contains('PythonAssets')
+            || task.name.contains('Assets')
+            || task.name.contains('PythonRequirements')) {
+        task.dependsOn 'syncSoftware'
+    }
+}

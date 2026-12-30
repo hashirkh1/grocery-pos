@@ -1,0 +1,7 @@
+// Top level build file. The two plugins below are build tools, not libraries:
+// nothing from them is called by the software at run time, and the finished
+// app still talks to nothing outside the phone.
+plugins {
+    id 'com.android.application' version '8.5.2' apply false
+    id 'com.chaquo.python' version '16.0.0' apply false
+}

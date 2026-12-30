@@ -1,0 +1,22 @@
+org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
+android.nonTransitiveRClass=true
+
+# ---------------------------------------------------------------------------
+# How the APK is signed.
+#
+# This keystore IS your identity as the app's publisher. Keep a backup of
+# android/keystore/grocerypos.keystore and of this file. If they are lost, no
+# future version of the app can replace one already installed on a phone -
+# every customer would have to remove the app and install it again.
+#
+# Do not hand this folder to a customer, and do not commit the real file.
+#
+# Make your own signing key with:
+#
+#   keytool -genkeypair -v -keystore keystore/grocerypos.keystore \
+#     -alias grocerypos -keyalg RSA -keysize 4096 -validity 10950
+# ---------------------------------------------------------------------------
+POS_STORE_FILE=../keystore/grocerypos.keystore
+POS_STORE_PASSWORD=put-your-own-password-here
+POS_KEY_ALIAS=grocerypos
+POS_KEY_PASSWORD=put-your-own-password-here

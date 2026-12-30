@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Grocery POS</string>
+    <string name="starting">Starting the shop software…</string>
+    <string name="first_run">The first start takes a few seconds while the shop book is prepared.</string>
+</resources>

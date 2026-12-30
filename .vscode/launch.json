@@ -1,0 +1,79 @@
+{
+  // Press F5 to start. Pick a configuration from the Run and Debug panel.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Start Grocery POS",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Start without opening the browser",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run.py",
+      "args": ["--no-browser"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Start on port 9000",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run.py",
+      "args": ["--port", "9000"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Start for the whole shop network",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run.py",
+      "args": ["--host", "0.0.0.0", "--port", "8000"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Debug (step into the library code too)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run.py",
+      "args": ["--no-browser"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": false
+    },
+    {
+      "name": "Make a licence key",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/tools/keygen.py",
+      "args": ["${input:customerName}", "--expiry", "${input:expiryDate}"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ],
+  "inputs": [
+    {
+      "id": "customerName",
+      "type": "promptString",
+      "description": "Customer name for the licence key",
+      "default": "Customer Name"
+    },
+    {
+      "id": "expiryDate",
+      "type": "promptString",
+      "description": "Expiry date (YYYY-MM-DD)",
+      "default": "2027-12-31"
+    }
+  ]
+}

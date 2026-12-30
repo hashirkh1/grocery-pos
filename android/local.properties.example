@@ -1,0 +1,4 @@
+# Where the Android SDK sits on YOUR machine. Android Studio writes this
+# file for you; if you build from the command line, copy this one to
+# local.properties and point it at your own SDK.
+sdk.dir=C\:\\Users\\you\\AppData\\Local\\Android\\Sdk

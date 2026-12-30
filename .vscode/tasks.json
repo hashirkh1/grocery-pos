@@ -1,0 +1,61 @@
+{
+  // Terminal menu -> Run Task...   (or Ctrl+Shift+B for the default one)
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start Grocery POS",
+      "type": "shell",
+      "command": "python run.py",
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Check the code compiles",
+      "type": "shell",
+      "command": "python -m compileall -q backend run.py tools && echo COMPILE OK",
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Add demo data",
+      "type": "shell",
+      "command": "python tools/manage.py demo",
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Reset the shop (delete all data)",
+      "type": "shell",
+      "command": "python tools/manage.py reset",
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Make a licence key",
+      "type": "shell",
+      "command": "python tools/keygen.py \"${input:customer}\" --expiry ${input:expiry}",
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "customer",
+      "type": "promptString",
+      "description": "Customer name",
+      "default": "Customer Name"
+    },
+    {
+      "id": "expiry",
+      "type": "promptString",
+      "description": "Expiry date (YYYY-MM-DD)",
+      "default": "2027-12-31"
+    }
+  ]
+}

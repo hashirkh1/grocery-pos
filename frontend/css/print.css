@@ -1,0 +1,55 @@
+/* ==========================================================================
+   Print styles - receipt (80mm thermal) aur A4 reports
+   ========================================================================== */
+@page{margin:10mm;}
+
+body *{visibility:hidden !important;}
+#print-root,#print-root *{visibility:visible !important;}
+#print-root{position:absolute !important;left:0;top:0;width:100%;
+  display:block !important;background:#fff;}
+
+.print-root{display:none;}
+
+/* ---- Thermal receipt (80mm) ---- */
+.print-receipt{width:76mm;margin:0 auto;font-family:'Consolas','Courier New',monospace;
+  font-size:11px;color:#000;line-height:1.45;}
+.print-receipt .p-center{text-align:center;}
+.print-receipt .p-right{text-align:right;}
+.print-receipt .p-shop{font-size:15px;font-weight:700;letter-spacing:.5px;}
+.print-receipt .p-sub{font-size:10px;}
+.print-receipt hr{border:0;border-top:1px dashed #000;margin:5px 0;}
+.print-receipt table{width:100%;border-collapse:collapse;}
+.print-receipt table td,.print-receipt table th{padding:1.5px 0;font-size:10.5px;
+  vertical-align:top;}
+.print-receipt table th{border-bottom:1px solid #000;text-align:left;font-size:10px;}
+.print-receipt .p-total{font-size:13.5px;font-weight:700;}
+.print-receipt .p-foot{font-size:9.5px;margin-top:7px;}
+
+/* ---- A4 report ---- */
+.print-report{font-family:'Segoe UI',Arial,sans-serif;font-size:11px;color:#000;}
+.print-report h1{font-size:19px;margin:0 0 3px;}
+.print-report h2{font-size:14px;margin:16px 0 7px;padding-bottom:4px;
+  border-bottom:1px solid #000;}
+.print-report .p-head{text-align:center;border-bottom:2px solid #000;
+  padding-bottom:9px;margin-bottom:14px;}
+.print-report .p-meta{display:flex;justify-content:space-between;font-size:10.5px;
+  margin-bottom:12px;color:#333;}
+.print-report table{width:100%;border-collapse:collapse;margin-bottom:12px;}
+.print-report th{background:#e5e7eb !important;border:1px solid #666;padding:5px 6px;
+  text-align:left;font-size:10px;text-transform:uppercase;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;}
+.print-report td{border:1px solid #999;padding:4px 6px;font-size:10.5px;}
+.print-report tfoot td{background:#f3f4f6 !important;font-weight:700;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;}
+.print-report .num{text-align:right;}
+.print-report .p-cards{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+.print-report .p-card{border:1px solid #999;padding:7px 11px;min-width:120px;}
+.print-report .p-card b{display:block;font-size:14px;margin-top:2px;}
+.print-report .p-sign{margin-top:34px;display:flex;justify-content:space-between;
+  font-size:10.5px;}
+.print-report .p-sign div{border-top:1px solid #000;padding-top:4px;width:160px;
+  text-align:center;}
+.print-report .p-foot{margin-top:18px;text-align:center;font-size:9px;color:#555;
+  border-top:1px solid #ccc;padding-top:6px;}
+tr{page-break-inside:avoid;}
+thead{display:table-header-group;}

@@ -1,0 +1,53 @@
+# ===========================================================================
+#  Things that must never leave this machine
+# ===========================================================================
+#
+#  Read this part before you push. Everything below it is only clutter; this
+#  part is what keeps your software yours.
+
+# What proves a licence key came from you. Anyone holding this value can make
+# keys for your software and sell them.
+backend/license_secret.py
+
+# Your signature as the app's publisher. Lose it and no future version of the
+# app can replace one already on a customer's phone. Share it and somebody
+# else can publish an update in your name.
+android/keystore/
+android/gradle.properties
+
+# Makes licence keys. Useless to anyone without the secret above, but there is
+# no reason to hand out the tool as well.
+tools/keygen.py
+
+# ===========================================================================
+#  The shop's own book - every customer's is different, none belongs here
+# ===========================================================================
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/license.key
+data/backups/
+
+# ===========================================================================
+#  Built things - made from the source, so not kept with it
+# ===========================================================================
+*.apk
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+
+# The screens and the Python are copied into the Android project at build
+# time. The originals are in frontend/ and backend/.
+android/app/src/main/assets/frontend/
+android/app/src/main/python/backend/
+
+# ===========================================================================
+#  Odds and ends
+# ===========================================================================
+__pycache__/
+*.pyc
+*.pyo
+.vscode/*.local.json
+.DS_Store
+Thumbs.db
