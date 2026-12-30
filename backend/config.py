@@ -25,8 +25,17 @@ LICENSE_FILE = os.path.join(DATA_DIR, "license.key")
 BACKUP_DIR = os.path.join(DATA_DIR, "backups")
 
 # ---- Server ----------------------------------------------------------------
-HOST = "127.0.0.1"
-PORT = int(os.environ.get("GROCERYPOS_PORT") or 8000)
+#
+# 127.0.0.1 means "this computer only": nothing outside the shop's own machine
+# can reach the software, which is what a till wants. Set GROCERYPOS_HOST to
+# 0.0.0.0 to let other machines in - the shop's second counter on its own
+# Wi-Fi, or a demo put on a server. Do that knowingly: anyone who can reach
+# the address can try to sign in.
+HOST = os.environ.get("GROCERYPOS_HOST") or "127.0.0.1"
+
+# Hosts hand a program its port in the environment. PORT is what most of them
+# use; GROCERYPOS_PORT is ours and wins where both are set.
+PORT = int(os.environ.get("GROCERYPOS_PORT") or os.environ.get("PORT") or 8000)
 
 # ---- Security --------------------------------------------------------------
 PBKDF2_ITERATIONS = 200_000

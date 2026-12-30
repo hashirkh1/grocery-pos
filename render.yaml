@@ -1,0 +1,33 @@
+# ===========================================================================
+#  Putting a copy online, to show somebody
+# ===========================================================================
+#
+#  This file is only read by the host. It changes nothing about the software
+#  on a shop's own computer, where it still answers on 127.0.0.1 and nothing
+#  outside that computer can reach it.
+#
+#  What the three settings do:
+#
+#    GROCERYPOS_HOST=0.0.0.0   let machines other than this one in. A shop
+#                              must never set this; a copy meant to be shown
+#                              has to.
+#    GROCERYPOS_DEMO=1         fill the shop with two months of made-up
+#                              trading the first time it starts, so there is
+#                              something to look at.
+#    PORT                      the host hands this over itself.
+#
+#  Anyone who has the address can sign in as admin / admin123. Put nothing
+#  real into a copy put online, and take it down when you are done showing it.
+
+services:
+  - type: web
+    name: grocery-pos-demo
+    runtime: python
+    plan: free
+    buildCommand: "echo nothing to install - this software uses only what comes with Python"
+    startCommand: "python run.py --host 0.0.0.0 --port $PORT --no-browser"
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: GROCERYPOS_DEMO
+        value: "1"

@@ -191,12 +191,37 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(html)
 
 
+def _fill_demo_shop_if_asked():
+    """
+    Put a shop's worth of trading in, for a copy meant only to be shown.
+
+    Set GROCERYPOS_DEMO=1 and a shop that has never traded fills itself the
+    first time it starts: products, two months of sales, returns, purchases
+    and the widow list. A shop with anything in it already is left alone, so
+    this can never touch a real one.
+    """
+    if not os.environ.get("GROCERYPOS_DEMO"):
+        return
+    try:
+        if db.query("SELECT COUNT(*) AS n FROM products", one=True)["n"]:
+            return
+        admin = db.query("SELECT id FROM users WHERE username = 'admin'", one=True)
+        if not admin:
+            return
+        from . import demodata
+        counts = demodata.build(admin["id"])
+        print(f"  Demo shop   : {counts}")
+    except Exception as problem:            # a demo must never stop the start
+        print(f"  Demo shop   : could not be filled ({problem})")
+
+
 def run(host=None, port=None, open_browser=True):
     host = host or config.HOST
     port = int(port or config.PORT)
 
     os.makedirs(config.DATA_DIR, exist_ok=True)
     db.init_db()
+    _fill_demo_shop_if_asked()
 
     for attempt in range(10):
         try:
